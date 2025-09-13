@@ -1,0 +1,23 @@
+# Core dependencies
+numpy>=1.21.0
+pandas>=1.3.0
+matplotlib>=3.5.0
+scipy>=1.7.0
+scikit-learn>=1.0.0
+
+# Deep learning
+torch>=1.12.0
+torchaudio>=0.12.0
+
+# ECG processing
+wfdb>=4.0.0
+neurokit2>=0.2.0
+
+# Jupyter notebook (optional)
+jupyter>=1.0.0
+ipykernel>=6.0.0
+
+# Development dependencies (optional)
+pytest>=7.0.0
+black>=22.0.0
+flake8>=4.0.0

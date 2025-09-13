@@ -1,0 +1,43 @@
+# ECG Upstroke Detection Configuration
+
+# Data Configuration
+data:
+  train_records: ['100', '101', '102', '103', '104']
+  test_records: ['105', '106']
+  pn_dir: 'mitdb'
+  lead: 0
+  
+# Window Parameters
+window:
+  pre_sec: 0.10      # 100 ms before R-peak
+  post_sec: 0.30     # 300 ms after R-peak
+  post_label_sec_min: 0.010  # search start for upstroke (10 ms after R)
+  post_label_sec_max: 0.150  # search end for upstroke (150 ms after R)
+
+# Model Configuration
+model:
+  in_channels: 1
+  architecture: 'upstroke_net'
+  
+# Training Configuration
+training:
+  epochs: 20
+  batch_size: 32
+  learning_rate: 1e-3
+  weight_decay: 1e-5
+  train_val_split: 0.8
+  
+# Evaluation Configuration
+evaluation:
+  batch_size: 64
+  time_windows: [10, 20]  # ms
+  
+# Paths
+paths:
+  data_dir: 'data'
+  segments_dir: 'data/segments'
+  artifacts_dir: 'artifacts'
+  models_dir: 'models'
+  
+# Reproducibility
+seed: 42
